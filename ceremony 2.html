@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#dde8ff">
+<title>حفل تكريم الأستاذ محمد أحمد مولود</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;}
+
+:root{
+  --blue:#5B8DEF;
+  --purple:#9B7CF8;
+  --green:#3CC98A;
+  --gold:#F5A623;
+  --text:#18182e;
+  --text2:rgba(24,24,46,0.58);
+  --text3:rgba(24,24,46,0.38);
+  --card:rgba(255,255,255,0.28);
+  --card-b:rgba(255,255,255,0.52);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Tajawal',sans-serif;
+  min-height:100vh;
+  background:linear-gradient(160deg,#d6e6ff 0%,#e2d5fc 45%,#c8f0e0 100%);
+  background-attachment:fixed;
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+.blob{position:fixed;border-radius:50%;pointer-events:none;z-index:0;}
+.b1{top:-15vh;right:-10vw;width:55vw;height:55vw;background:radial-gradient(circle,rgba(155,124,248,.28) 0%,transparent 70%);}
+.b2{bottom:-10vh;left:-8vw;width:50vw;height:50vw;background:radial-gradient(circle,rgba(60,201,138,.22) 0%,transparent 70%);}
+.b3{top:38vh;left:25vw;width:40vw;height:40vw;background:radial-gradient(circle,rgba(91,141,239,.16) 0%,transparent 70%);}
+
+.page{
+  position:relative;z-index:1;
+  max-width:520px;margin:0 auto;
+  padding:0 14px calc(52px + var(--safe-b));
+}
+
+/* animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+@keyframes scaleIn{from{opacity:0;transform:scale(.86);}to{opacity:1;transform:scale(1);}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.6);}}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+
+.fu{opacity:0;animation:fadeUp .65s cubic-bezier(.22,1,.36,1) forwards;}
+.fu:nth-child(1){animation-delay:.05s;}.fu:nth-child(2){animation-delay:.13s;}
+.fu:nth-child(3){animation-delay:.21s;}.fu:nth-child(4){animation-delay:.29s;}
+.fu:nth-child(5){animation-delay:.37s;}.fu:nth-child(6){animation-delay:.45s;}
+
+/* HERO */
+.hero{text-align:center;padding:clamp(44px,10vh,72px) 16px clamp(28px,6vh,44px);}
+
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.55);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-radius:100px;padding:7px 18px;
+  font-size:clamp(12px,3vw,14px);font-weight:500;color:var(--text2);
+  margin-bottom:clamp(18px,5vw,26px);
+  animation:fadeUp .5s ease forwards;
+}
+.live{width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;flex-shrink:0;}
+
+.ava-wrap{
+  position:relative;
+  width:clamp(96px,22vw,118px);height:clamp(96px,22vw,118px);
+  margin:0 auto clamp(16px,4vw,22px);
+  opacity:0;animation:scaleIn .65s cubic-bezier(.34,1.4,.64,1) .12s forwards;
+}
+.ava-ring{
+  position:absolute;inset:-5px;border-radius:50%;
+  background:conic-gradient(#5B8DEF 0%,#9B7CF8 40%,#3CC98A 70%,#5B8DEF 100%);
+  animation:spin 7s linear infinite;
+  mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 0);
+  -webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 3px),#000 0);
+}
+.ava-inner{
+  position:relative;z-index:1;
+  width:100%;height:100%;border-radius:50%;
+  background:rgba(255,255,255,.78);
+  border:2.5px solid rgba(255,255,255,.85);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(44px,11vw,56px);line-height:1;
+  box-shadow:0 8px 36px rgba(91,141,239,.2);
+  animation:float 4.5s ease-in-out 1s infinite;
+}
+
+.hero h1{
+  font-size:clamp(22px,6.5vw,32px);font-weight:900;color:var(--text);
+  line-height:1.25;margin-bottom:clamp(6px,2vw,10px);letter-spacing:-.5px;
+  opacity:0;animation:fadeUp .6s ease .22s forwards;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,#5B8DEF,#9B7CF8);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero p{
+  font-size:clamp(13px,3.5vw,15px);color:var(--text2);
+  line-height:1.7;max-width:270px;margin:0 auto;
+  opacity:0;animation:fadeUp .6s ease .32s forwards;
+}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.sc{
+  background:var(--card);border:1px solid var(--card-b);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-radius:18px;padding:14px 8px;text-align:center;
+  box-shadow:0 2px 14px rgba(0,0,0,.06);
+}
+.sn{font-size:clamp(20px,5.5vw,26px);font-weight:800;color:var(--text);line-height:1;}
+.sl{font-size:clamp(10px,2.6vw,12px);color:var(--text2);margin-top:4px;line-height:1.3;}
+
+/* GLASS CARD */
+.card{
+  background:var(--card);border:1px solid var(--card-b);
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+  border-radius:clamp(18px,5vw,26px);
+  padding:clamp(18px,5vw,24px) clamp(16px,4vw,22px);
+  margin-bottom:14px;
+  box-shadow:0 4px 28px rgba(0,0,0,.07),0 1px 6px rgba(0,0,0,.04);
+}
+.stitle{
+  font-size:clamp(15px,4vw,17px);font-weight:700;color:var(--text);
+  margin-bottom:16px;display:flex;align-items:center;gap:9px;
+}
+.sico{
+  width:34px;height:34px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;
+}
+.ip{background:rgba(155,124,248,.15);}
+.ib{background:rgba(91,141,239,.15);}
+.ig{background:rgba(60,201,138,.15);}
+.io{background:rgba(245,166,35,.15);}
+
+/* TEACHER */
+.trow{display:flex;align-items:center;gap:14px;}
+.tava{
+  width:clamp(52px,13vw,64px);height:clamp(52px,13vw,64px);
+  border-radius:16px;flex-shrink:0;
+  background:linear-gradient(135deg,rgba(91,141,239,.12),rgba(155,124,248,.12));
+  border:1.5px solid rgba(255,255,255,.65);
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(24px,6vw,30px);
+}
+.tinfo h3{font-size:clamp(14px,4vw,16px);font-weight:700;color:var(--text);}
+.tinfo p{font-size:clamp(11px,3vw,13px);color:var(--text2);margin-top:3px;}
+.tbadge{
+  margin-top:7px;display:inline-flex;align-items:center;gap:5px;
+  background:rgba(91,141,239,.11);color:#3a6fd8;
+  font-size:clamp(10px,2.5vw,12px);font-weight:600;
+  padding:4px 12px;border-radius:100px;
+  border:1px solid rgba(91,141,239,.2);
+}
+
+/* TIMELINE */
+.tl{display:flex;flex-direction:column;}
+.tli{display:flex;gap:12px;align-items:flex-start;padding-bottom:16px;}
+.tli:last-child{padding-bottom:0;}
+.tll{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:38px;}
+.tld{
+  width:38px;height:38px;border-radius:13px;
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+  background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.7);flex-shrink:0;
+}
+.tlln{width:2px;flex:1;background:rgba(255,255,255,.45);margin-top:5px;min-height:16px;border-radius:2px;}
+.tlb h4{font-size:clamp(13px,3.5vw,15px);font-weight:700;color:var(--text);margin-bottom:2px;}
+.tlb p{font-size:clamp(11px,3vw,13px);color:var(--text2);line-height:1.5;}
+.tlt{font-size:clamp(10px,2.5vw,12px);font-weight:600;color:var(--blue);margin-top:4px;display:inline-block;}
+
+/* DONATE */
+.dbanner{
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,rgba(60,201,138,.11),rgba(91,141,239,.09));
+  border:1px solid rgba(60,201,138,.2);border-radius:16px;
+  padding:14px 16px;margin-bottom:16px;
+}
+.dbico{font-size:28px;flex-shrink:0;}
+.dbanner p{font-size:clamp(12px,3.2vw,14px);color:var(--text2);line-height:1.55;}
+.dbanner strong{color:var(--text);}
+
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.pbtn{
+  background:rgba(255,255,255,.5);border:1.5px solid rgba(255,255,255,.65);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-radius:20px;padding:clamp(14px,4vw,18px) 10px;
+  cursor:pointer;text-align:center;
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1);
+  -webkit-tap-highlight-color:transparent;
+  position:relative;overflow:hidden;
+}
+.pbtn::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.32),transparent);
+  border-radius:inherit;pointer-events:none;
+}
+.pbtn:active{transform:scale(.92);}
+.pbtn.full{grid-column:1/-1;}
+.piw{
+  width:clamp(44px,11vw,52px);height:clamp(44px,11vw,52px);
+  border-radius:15px;margin:0 auto 8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:clamp(22px,5.5vw,26px);
+  background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.75);
+}
+.pname{font-size:clamp(13px,3.5vw,15px);font-weight:700;color:var(--text);margin-bottom:2px;}
+.phint{font-size:clamp(10px,2.5vw,11px);color:var(--text2);}
+
+/* CONTACT */
+.ci{
+  display:flex;align-items:center;gap:12px;
+  padding:clamp(10px,3vw,14px) 0;
+  border-bottom:1px solid rgba(255,255,255,.32);
+}
+.ci:last-child{border-bottom:none;}
+.cico{
+  width:40px;height:40px;border-radius:13px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:19px;
+  background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.65);
+}
+.ct{flex:1;min-width:0;}
+.clbl{font-size:clamp(10px,2.5vw,12px);color:var(--text3);}
+.cval{font-size:clamp(13px,3.5vw,15px);font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ccall{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:clamp(12px,3vw,13px);font-weight:600;
+  color:#3a6fd8;background:rgba(91,141,239,.12);
+  border:1px solid rgba(91,141,239,.22);
+  border-radius:10px;padding:7px 13px;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  transition:transform .18s;flex-shrink:0;
+}
+.ccall:active{transform:scale(.94);}
+
+/* FOOTER */
+.footer{
+  text-align:center;
+  padding:clamp(22px,6vw,34px) 16px 0;
+  font-size:clamp(11px,2.8vw,13px);color:var(--text3);line-height:1.7;
+}
+.fheart{font-size:16px;letter-spacing:4px;display:block;margin-top:6px;}
+
+/* MODAL */
+.overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(10,10,30,.4);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  z-index:200;align-items:flex-end;justify-content:center;
+}
+.overlay.open{display:flex;animation:fadeUp .18s ease;}
+.sheet{
+  background:rgba(232,236,255,.88);
+  backdrop-filter:blur(36px) saturate(200%);-webkit-backdrop-filter:blur(36px) saturate(200%);
+  border:1px solid rgba(255,255,255,.65);
+  border-radius:28px 28px 0 0;
+  padding:20px 20px calc(20px + var(--safe-b));
+  width:100%;max-width:520px;
+  animation:slideSheet .32s cubic-bezier(.34,1.2,.64,1);
+}
+@keyframes slideSheet{from{transform:translateY(100%);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.shandle{width:38px;height:5px;background:rgba(0,0,0,.12);border-radius:100px;margin:0 auto 20px;}
+.shead{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.sico{
+  width:54px;height:54px;border-radius:17px;flex-shrink:0;
+  background:rgba(255,255,255,.72);border:1.5px solid rgba(255,255,255,.88);
+  display:flex;align-items:center;justify-content:center;font-size:28px;
+}
+.stit{font-size:clamp(17px,4.5vw,20px);font-weight:800;color:var(--text);}
+.ssub{font-size:clamp(12px,3vw,13px);color:var(--text2);margin-top:2px;}
+
+.infobox{
+  background:rgba(255,255,255,.65);
+  border:1.5px solid rgba(255,255,255,.82);
+  border-radius:18px;padding:16px 18px;margin-bottom:14px;
+}
+.irow{display:flex;flex-direction:column;gap:3px;}
+.irow+.irow{margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.6);}
+.ilbl{font-size:11px;font-weight:600;color:var(--text3);letter-spacing:.4px;}
+.ival{font-size:clamp(15px,4vw,18px);font-weight:800;color:var(--text);}
+.ival.num{letter-spacing:3px;direction:ltr;text-align:right;}
+
+.bcopy{
+  width:100%;
+  background:linear-gradient(135deg,var(--blue),var(--purple));
+  border:none;color:#fff;border-radius:16px;padding:15px;
+  font-size:clamp(14px,3.8vw,16px);font-weight:700;font-family:'Tajawal',sans-serif;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;
+  margin-bottom:10px;
+  box-shadow:0 4px 20px rgba(91,141,239,.32);
+  transition:transform .2s,opacity .2s;-webkit-tap-highlight-color:transparent;
+}
+.bcopy:active{transform:scale(.96);opacity:.88;}
+.bclose{
+  width:100%;background:rgba(255,255,255,.55);
+  border:1.5px solid rgba(255,255,255,.75);
+  color:var(--text2);border-radius:16px;padding:13px;
+  font-size:clamp(13px,3.5vw,15px);font-weight:600;font-family:'Tajawal',sans-serif;
+  cursor:pointer;transition:transform .18s;-webkit-tap-highlight-color:transparent;
+}
+.bclose:active{transform:scale(.97);}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:calc(28px + var(--safe-b));left:50%;
+  transform:translateX(-50%) translateY(70px);
+  background:rgba(18,18,38,.88);color:#fff;
+  font-family:'Tajawal',sans-serif;font-size:14px;font-weight:600;
+  padding:12px 26px;border-radius:100px;
+  backdrop-filter:blur(14px);z-index:999;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),opacity .25s;
+  opacity:0;white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+@media(max-width:360px){
+  .sn{font-size:18px;}.ival.num{font-size:15px;letter-spacing:2px;}
+}
+@media(min-width:521px){
+  .page{padding-left:20px;padding-right:20px;}
+}
+</style>
+</head>
+<body>
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="chip"><span class="live"></span>حفل التكريم · نهاية العام الدراسي</div>
+    <div class="ava-wrap">
+      <div class="ava-ring"></div>
+      <div class="ava-inner">👨‍🏫</div>
+    </div>
+    <h1>تكريم <em>أستاذنا</em><br>المتميز</h1>
+    <p>احتفالاً بعطائه ومسيرته الرائعة<br>معنا طوال هذا العام الدراسي</p>
+    <div style="margin-top:20px;display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(91,141,239,.16),rgba(155,124,248,.13));border:1.5px solid rgba(91,141,239,.26);border-radius:18px;padding:13px 18px;max-width:310px;text-align:right;">
+      <span style="font-size:24px;flex-shrink:0;">💝</span>
+      <p style="font-size:13.5px;font-weight:600;color:#18182e;line-height:1.6;margin:0;max-width:none;">هذا الموقع لجمع <span style="color:#3a6fd8;font-weight:800;">تبرعات الطلاب</span><br>لإنجاح حفل تكريم الأستاذ</p>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats fu">
+    <div class="sc"><div class="sn">4</div><div class="sl">فقرات الحفل</div></div>
+    <div class="sc"><div class="sn">1</div><div class="sl">أستاذ مُكرَّم</div></div>
+    <div class="sc"><div class="sn">3</div><div class="sl">طرق للتبرع</div></div>
+  </div>
+
+  <!-- TEACHER -->
+  <div class="card fu">
+    <div class="stitle"><div class="sico ip">🌟</div>المُكرَّم</div>
+    <div class="trow">
+      <div class="tava">👨‍🏫</div>
+      <div class="tinfo">
+        <h3>الأستاذ محمد أحمد مولود</h3>
+        <p>الرياضيات · مدرسة بلوغ المرام</p>
+        <span class="tbadge">✨ معلم العام</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRAM -->
+  <div class="card fu">
+    <div class="stitle"><div class="sico ib">📋</div>برنامج الحفل</div>
+    <div class="tl">
+      <div class="tli">
+        <div class="tll"><div class="tld">🎤</div><div class="tlln"></div></div>
+        <div class="tlb"><h4>كلمة الترحيب</h4><p>افتتاح الحفل وكلمة الإدارة المدرسية</p><span class="tlt">⏱ 9:00 صباحاً</span></div>
+      </div>
+      <div class="tli">
+        <div class="tll"><div class="tld">🎭</div><div class="tlln"></div></div>
+        <div class="tlb"><h4>فقرات فنية وأناشيد</h4><p>عروض الطلاب واحتفالات الفصول</p><span class="tlt">⏱ 9:30 صباحاً</span></div>
+      </div>
+      <div class="tli">
+        <div class="tll"><div class="tld">🏆</div><div class="tlln"></div></div>
+        <div class="tlb"><h4>لحظة التكريم</h4><p>تسليم درع التميز وهدايا الطلاب</p><span class="tlt">⏱ 10:30 صباحاً</span></div>
+      </div>
+      <div class="tli">
+        <div class="tll"><div class="tld">📸</div></div>
+        <div class="tlb"><h4>تصوير جماعي وختام</h4><p>ذكرى جميلة نحتفظ بها للأبد</p><span class="tlt">⏱ 11:00 صباحاً</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DONATE -->
+  <div class="card fu">
+    <div class="stitle"><div class="sico ig">💝</div>ساهم في إنجاح الحفل</div>
+    <div class="dbanner">
+      <div class="dbico">🤝</div>
+      <p>كل مبلغ مهما كان صغيراً يُفرق.<br><strong>اختر وسيلة الدفع المناسبة لك</strong></p>
+    </div>
+    <div class="pgrid">
+      <div class="pbtn" onclick="openModal('bankily')">
+        <div class="piw">🏦</div>
+        <div class="pname">بنكيلي</div>
+        <div class="phint">اضغط لعرض الرقم</div>
+      </div>
+      <div class="pbtn" onclick="openModal('sadad')">
+        <div class="piw">💳</div>
+        <div class="pname">السداد</div>
+        <div class="phint">اضغط لعرض الرقم</div>
+      </div>
+      <div class="pbtn full" onclick="openModal('masrafi')">
+        <div class="piw">🏛️</div>
+        <div class="pname">مصرفي</div>
+        <div class="phint">اضغط لعرض الرقم</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="card fu">
+    <div class="stitle"><div class="sico io">📞</div>للتواصل والاستفسار</div>
+    <div class="ci">
+      <div class="cico">👤</div>
+      <div class="ct">
+        <div class="clbl">المسؤول عن التنظيم</div>
+        <div class="cval">يوسف محمد عبد الله</div>
+      </div>
+    </div>
+    <div class="ci">
+      <div class="cico">📱</div>
+      <div class="ct">
+        <div class="clbl">رقم الهاتف</div>
+        <div class="cval">38510600</div>
+      </div>
+      <a href="tel:+22238510600" class="ccall">📲 اتصال</a>
+    </div>
+  </div>
+
+  <div class="footer fu">
+    تنظيم طلاب الفصل · نهاية العام الدراسي 2024/2025
+    <span class="fheart">🌟 💙 🌟</span>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="payModal" onclick="closeOnOverlay(event)">
+  <div class="sheet">
+    <div class="shandle"></div>
+    <div class="shead">
+      <div class="sico" id="mIco">🏦</div>
+      <div>
+        <div class="stit" id="mTitle">بنكيلي</div>
+        <div class="ssub" id="mSub">أرسل مبلغ التبرع على هذا الرقم</div>
+      </div>
+    </div>
+    <div class="infobox">
+      <div class="irow">
+        <div class="ilbl">اسم المستفيد</div>
+        <div class="ival" id="mOwner">—</div>
+      </div>
+      <div class="irow">
+        <div class="ilbl">رقم الحساب / الهاتف</div>
+        <div class="ival num" id="mNum">XXXXXXXX</div>
+      </div>
+    </div>
+    <button class="bcopy" onclick="copyNum()">📋 نسخ الرقم</button>
+    <button class="bclose" onclick="closeModal()">إغلاق</button>
+  </div>
+</div>
+
+<div class="toast" id="toast">✅ تم نسخ الرقم بنجاح!</div>
+
+<script>
+const P={
+  bankily:{ico:'🏦',name:'بنكيلي',owner:'شيخنا محمدو السالم',num:'34785936',sub:'أرسل مبلغ التبرع على هذا الرقم'},
+  sadad:  {ico:'💳',name:'السداد', owner:'شيخنا محمدو السالم',num:'34785936',sub:'أرسل مبلغ التبرع على هذا الرقم'},
+  masrafi:{ico:'🏛️',name:'مصرفي', owner:'يوسف محمد عبد الله', num:'41062224',sub:'أرسل مبلغ التبرع على هذا الرقم'},
+};
+let cur='';
+function openModal(k){
+  const d=P[k];
+  document.getElementById('mIco').textContent=d.ico;
+  document.getElementById('mTitle').textContent=d.name;
+  document.getElementById('mSub').textContent=d.sub;
+  document.getElementById('mOwner').textContent=d.owner;
+  document.getElementById('mNum').textContent=d.num;
+  cur=d.num;
+  document.getElementById('payModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('payModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+function closeOnOverlay(e){if(e.target.id==='payModal')closeModal();}
+function copyNum(){
+  navigator.clipboard.writeText(cur).catch(()=>{});
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2400);
+}
+</script>
+</body>
+</html>
